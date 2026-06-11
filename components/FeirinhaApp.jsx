@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 function SimpleBarChart({ data }) {
   const max = Math.max(...data.map(d => d.value), 1);
   return (
@@ -15,7 +16,7 @@ function SimpleBarChart({ data }) {
     </div>
   );
 }
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
 const CATS = {
