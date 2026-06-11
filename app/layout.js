@@ -1,5 +1,3 @@
-import './globals.css';
-
 export const metadata = {
   title: 'Feirinha',
   description: 'Controle de gastos da família',
@@ -8,7 +6,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body style={{ margin: 0, background: '#080810', color: 'white' }}>
+        {children}
+      </body>
     </html>
   );
 }
