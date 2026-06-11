@@ -217,18 +217,53 @@ function AuthScreen({ users, login, addUser }) {
                     onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}>
                     <Avatar name={u.name} color={u.color} size={48} />
                     <span style={{ fontSize: 18, fontWeight: 600, flex: 1 }}>{u.name}</span>
-                    <span style={{ color: '#4b5563', fontSize: 20 }}>›</span>
+function AuthScreen({ users, login, addUser }) {
+  const [step, setStep] = useState('list');
+  const [name, setName] = useState('');
+  const [err,  setErr]  = useState('');
+
+  const createUser = async () => {
+    if (!name.trim()) { setErr('Digite seu nome'); return; }
+    const u = { id: Date.now().toString(), name: name.trim(), pin: '',
+                color: AVATAR_COLORS[users.length % AVATAR_COLORS.length],
+                created_at: new Date().toISOString() };
+    await addUser(u); login(u);
+  };
+
+  return (
+    <div style={{ minHeight:'100vh', background:'#080810', display:'flex', flexDirection:'column', padding:'0 24px' }}>
+      <div style={{ paddingTop:64, paddingBottom:40, textAlign:'center' }}>
+        <div style={{ width:80, height:80, borderRadius:24, background:'linear-gradient(135deg,#7c3aed,#4f46e5)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 16px', boxShadow:'0 20px 40px rgba(124,58,237,0.3)' }}>
+          <span style={{ fontSize:36 }}>🛒</span>
+        </div>
+        <h1 style={{ color:'white', fontSize:32, fontWeight:800, letterSpacing:-1, margin:0 }}>Feirinha</h1>
+        <p style={{ color:'#6b7280', fontSize:14, marginTop:4 }}>Controle de gastos em família</p>
+      </div>
+
+      {step === 'list' && (
+        <div style={{ flex:1 }}>
+          {users.length > 0 ? (
+            <>
+              <p style={{ color:'#6b7280', fontSize:14, textAlign:'center', marginBottom:20 }}>Quem está usando?</p>
+              <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:16 }}>
+                {users.map(u => (
+                  <button key={u.id} onClick={() => login(u)} style={{ display:'flex', alignItems:'center', gap:16, padding:16, borderRadius:20, background:'#181828', border:'1px solid rgba(255,255,255,0.05)', cursor:'pointer', color:'white', textAlign:'left' }}
+                    onMouseDown={e => e.currentTarget.style.transform='scale(0.97)'}
+                    onMouseUp={e => e.currentTarget.style.transform='scale(1)'}>
+                    <Avatar name={u.name} color={u.color} size={48} />
+                    <span style={{ fontSize:18, fontWeight:600, flex:1 }}>{u.name}</span>
+                    <span style={{ color:'#4b5563', fontSize:20 }}>›</span>
                   </button>
                 ))}
               </div>
-              <button onClick={() => { setStep('new'); setErr(''); setName(''); setNpin(''); }} style={{ width: '100%', padding: 14, borderRadius: 20, border: '1px solid rgba(255,255,255,0.08)', background: 'transparent', color: '#6b7280', fontSize: 14, cursor: 'pointer' }}>
+              <button onClick={() => { setStep('new'); setErr(''); setName(''); }} style={{ width:'100%', padding:14, borderRadius:20, border:'1px solid rgba(255,255,255,0.08)', background:'transparent', color:'#6b7280', fontSize:14, cursor:'pointer' }}>
                 + Adicionar membro
               </button>
             </>
           ) : (
-            <div style={{ textAlign: 'center' }}>
-              <p style={{ color: '#6b7280', marginBottom: 32 }}>Nenhum membro cadastrado ainda.</p>
-              <button onClick={() => setStep('new')} style={{ width: '100%', padding: 18, borderRadius: 20, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', color: 'white', fontSize: 18, fontWeight: 700, cursor: 'pointer', border: 'none', boxShadow: '0 8px 24px rgba(124,58,237,0.3)' }}>
+            <div style={{ textAlign:'center' }}>
+              <p style={{ color:'#6b7280', marginBottom:32 }}>Nenhum membro cadastrado ainda.</p>
+              <button onClick={() => setStep('new')} style={{ width:'100%', padding:18, borderRadius:20, background:'linear-gradient(135deg,#7c3aed,#4f46e5)', color:'white', fontSize:18, fontWeight:700, cursor:'pointer', border:'none', boxShadow:'0 8px 24px rgba(124,58,237,0.3)' }}>
                 Criar primeiro acesso
               </button>
             </div>
@@ -236,52 +271,17 @@ function AuthScreen({ users, login, addUser }) {
         </div>
       )}
 
-      {/* PIN */}
-      {step === 'pin' && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-          <button onClick={() => { setStep('list'); setErr(''); }} style={{ color: '#8b5cf6', background: 'none', border: 'none', cursor: 'pointer', marginBottom: 32, textAlign: 'left', fontSize: 16 }}>← Voltar</button>
-          <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <div style={{ margin: '0 auto 12px' }}><Avatar name={who?.name || ''} color={who?.color || '#7c3aed'} size={64} /></div>
-            <p style={{ color: 'white', fontSize: 20, fontWeight: 600, margin: 0 }}>{who?.name}</p>
-            <p style={{ color: '#6b7280', fontSize: 14, marginTop: 4 }}>Digite seu PIN de 4 dígitos</p>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 20, marginBottom: 12, animation: shake ? 'shake 0.4s' : 'none' }}>
-            {[0, 1, 2, 3].map(i => (
-              <div key={i} style={{ width: 14, height: 14, borderRadius: '50%', transition: 'all 0.15s', background: pin.length > i ? '#8b5cf6' : 'rgba(255,255,255,0.1)', transform: pin.length > i ? 'scale(1.15)' : 'scale(1)' }} />
-            ))}
-          </div>
-          {err && <p style={{ color: '#f87171', fontSize: 14, textAlign: 'center', marginBottom: 8 }}>{err}</p>}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, maxWidth: 280, margin: '16px auto 0' }}>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k, i) => (
-              <button key={i} onClick={() => k !== '' && tapKey(String(k))} style={{ height: 64, borderRadius: 20, fontSize: 22, fontWeight: 500, background: k === '' ? 'transparent' : '#181828', border: k === '' ? 'none' : '1px solid rgba(255,255,255,0.05)', color: 'white', cursor: k === '' ? 'default' : 'pointer', transition: 'transform 0.08s', visibility: k === '' ? 'hidden' : 'visible' }}
-                onMouseDown={e => k !== '' && (e.currentTarget.style.transform = 'scale(0.9)')}
-                onMouseUp={e => (e.currentTarget.style.transform = 'scale(1)')}>
-                {k}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* NEW USER */}
       {step === 'new' && (
-        <div style={{ flex: 1 }}>
-          <button onClick={() => { setStep('list'); setErr(''); }} style={{ color: '#8b5cf6', background: 'none', border: 'none', cursor: 'pointer', marginBottom: 24, fontSize: 16 }}>← Voltar</button>
-          <h2 style={{ color: 'white', fontSize: 22, fontWeight: 700, margin: '0 0 24px' }}>Novo membro</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 24 }}>
-            <div>
-              <label style={{ color: '#9ca3af', fontSize: 13, display: 'block', marginBottom: 8 }}>Seu nome</label>
-              <input value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Nicolas" style={{ width: '100%', background: '#181828', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '14px 16px', color: 'white', fontSize: 16, outline: 'none', boxSizing: 'border-box' }}
-                onFocus={e => e.target.style.borderColor = '#7c3aed'} onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'} />
-            </div>
-            <div>
-              <label style={{ color: '#9ca3af', fontSize: 13, display: 'block', marginBottom: 8 }}>PIN de 4 dígitos</label>
-              <input value={npin} onChange={e => setNpin(e.target.value.replace(/\D/g, '').slice(0, 4))} type="password" maxLength={4} placeholder="••••" style={{ width: '100%', background: '#181828', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '14px 16px', color: 'white', fontSize: 24, textAlign: 'center', letterSpacing: '0.5em', outline: 'none', boxSizing: 'border-box' }}
-                onFocus={e => e.target.style.borderColor = '#7c3aed'} onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'} />
-            </div>
+        <div style={{ flex:1 }}>
+          <button onClick={() => { setStep('list'); setErr(''); }} style={{ color:'#8b5cf6', background:'none', border:'none', cursor:'pointer', marginBottom:24, fontSize:16 }}>← Voltar</button>
+          <h2 style={{ color:'white', fontSize:22, fontWeight:700, margin:'0 0 24px' }}>Novo membro</h2>
+          <div style={{ marginBottom:24 }}>
+            <label style={{ color:'#9ca3af', fontSize:13, display:'block', marginBottom:8 }}>Seu nome</label>
+            <input value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Nicolas" style={{ width:'100%', background:'#181828', border:'1px solid rgba(255,255,255,0.08)', borderRadius:16, padding:'14px 16px', color:'white', fontSize:16, outline:'none', boxSizing:'border-box' }}
+              onFocus={e => e.target.style.borderColor='#7c3aed'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.08)'} />
           </div>
-          {err && <p style={{ color: '#f87171', fontSize: 14, marginBottom: 12 }}>{err}</p>}
-          <button onClick={createUser} style={{ width: '100%', padding: 18, borderRadius: 20, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', color: 'white', fontSize: 18, fontWeight: 700, cursor: 'pointer', border: 'none', boxShadow: '0 8px 24px rgba(124,58,237,0.3)' }}>
+          {err && <p style={{ color:'#f87171', fontSize:14, marginBottom:12 }}>{err}</p>}
+          <button onClick={createUser} style={{ width:'100%', padding:18, borderRadius:20, background:'linear-gradient(135deg,#7c3aed,#4f46e5)', color:'white', fontSize:18, fontWeight:700, cursor:'pointer', border:'none', boxShadow:'0 8px 24px rgba(124,58,237,0.3)' }}>
             Entrar
           </button>
         </div>
