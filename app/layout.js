@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Feirinha',
+  title: 'Mercado',
   description: 'Controle de gastos da família',
 };
 
