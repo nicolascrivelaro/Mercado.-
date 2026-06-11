@@ -200,7 +200,7 @@ function AuthScreen({ users, login, addUser }) {
         <div style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 20px 40px rgba(124,58,237,0.3)' }}>
           <span style={{ fontSize: 36 }}>🛒</span>
         </div>
-        <h1 style={{ color: 'white', fontSize: 32, fontWeight: 800, letterSpacing: -1, margin: 0 }}>Feirinha</h1>
+        <h1 style={{ color: 'white', fontSize: 32, fontWeight: 800, letterSpacing: -1, margin: 0 }}>Mercado</h1>
         <p style={{ color: '#6b7280', fontSize: 14, marginTop: 4 }}>Controle de gastos em família</p>
       </div>
 
