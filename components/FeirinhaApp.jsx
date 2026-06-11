@@ -15,6 +15,7 @@ function SimpleBarChart({ data }) {
     </div>
   );
 }
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
 const CATS = {
