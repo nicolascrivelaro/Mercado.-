@@ -2,20 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-function SimpleBarChart({ data }) {
-  const max = Math.max(...data.map(d => d.value), 1);
-  return (
-    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 130, padding: '0 4px' }}>
-      {data.map((d, i) => (
-        <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-          <span style={{ color: 'white', fontSize: 11, fontWeight: 700 }}>{d.value > 0 ? `R$${d.value.toFixed(0)}` : ''}</span>
-          <div style={{ width: '100%', background: d.fill, borderRadius: '6px 6px 0 0', height: `${Math.max((d.value / max) * 80, d.value > 0 ? 4 : 0)}px`, transition: 'height 0.5s ease' }} />
-          <span style={{ fontSize: 20 }}>{d.name}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
