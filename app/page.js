@@ -1,5 +1,3 @@
-import FeirinhaApp from '@/components/FeirinhaApp';
-
 export default function Home() {
-  return <FeirinhaApp />;
-    }
+  return <div style={{color:'white',padding:40}}>Feirinha funcionando!</div>;
+}
