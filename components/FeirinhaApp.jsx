@@ -152,71 +152,7 @@ export default function FeirinhaApp() {
 }
 
 // ─── AUTH ─────────────────────────────────────────────────────────────────────
-function AuthScreen({ users, login, addUser }) {
-  const [step,  setStep]  = useState('list');
-  const [who,   setWho]   = useState(null);
-  const [pin,   setPin]   = useState('');
-  const [name,  setName]  = useState('');
-  const [npin,  setNpin]  = useState('');
-  const [err,   setErr]   = useState('');
-  const [shake, setShake] = useState(false);
 
-  const doShake = () => { setShake(true); setTimeout(() => setShake(false), 500); };
-
-  const tapKey = k => {
-    if (k === '⌫') { setPin(p => p.slice(0, -1)); setErr(''); return; }
-    if (pin.length >= 4) return;
-    const next = pin + k;
-    setPin(next);
-    if (next.length === 4) {
-      if (next === who.pin) login(who);
-      else { setErr('PIN incorreto'); doShake(); setTimeout(() => setPin(''), 400); }
-    }
-  };
-
-  const createUser = async () => {
-    if (!name.trim()) { setErr('Digite seu nome'); return; }
-    if (npin.length < 4) { setErr('PIN deve ter 4 dígitos'); return; }
-    const u = {
-      id: Date.now().toString(), name: name.trim(), pin: npin,
-      color: AVATAR_COLORS[users.length % AVATAR_COLORS.length],
-      created_at: new Date().toISOString(),
-    };
-    await addUser(u);
-    login(u);
-  };
-
-  return (
-    <div style={{ minHeight: '100vh', background: '#080810', display: 'flex', flexDirection: 'column', padding: '0 24px' }}>
-      <style>{`
-        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
-        @keyframes spin   { to { transform: rotate(360deg) } }
-        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-        @keyframes pop    { 0%{transform:scale(0.5)} 60%{transform:scale(1.1)} 100%{transform:scale(1)} }
-      `}</style>
-
-      {/* Logo */}
-      <div style={{ paddingTop: 64, paddingBottom: 40, textAlign: 'center' }}>
-        <div style={{ width: 80, height: 80, borderRadius: 24, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 20px 40px rgba(124,58,237,0.3)' }}>
-          <span style={{ fontSize: 36 }}>🛒</span>
-        </div>
-        <h1 style={{ color: 'white', fontSize: 32, fontWeight: 800, letterSpacing: -1, margin: 0 }}>Mercado</h1>
-        <p style={{ color: '#6b7280', fontSize: 14, marginTop: 4 }}>Controle de gastos em família</p>
-      </div>
-
-      {/* LIST */}
-      {step === 'list' && (
-        <div style={{ flex: 1 }}>
-          {users.length > 0 ? (
-            <>
-              <p style={{ color: '#6b7280', fontSize: 14, textAlign: 'center', marginBottom: 20 }}>Quem está usando?</p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
-                {users.map(u => (
-                  <button key={u.id} onClick={() => { setWho(u); setPin(''); setErr(''); setStep('pin'); }} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 16, borderRadius: 20, background: '#181828', border: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer', color: 'white', textAlign: 'left', transition: 'transform 0.1s' }}
-                    onMouseDown={e => e.currentTarget.style.transform = 'scale(0.97)'}
-                    onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}>
-                    <Avatar name={u.name} color={u.color} size={48} />
-                    <span style={{ fontSize: 18, fontWeight: 600, flex: 1 }}>{u.name}</span>
 function AuthScreen({ users, login, addUser }) {
   const [step, setStep] = useState('list');
   const [name, setName] = useState('');
@@ -289,7 +225,7 @@ function AuthScreen({ users, login, addUser }) {
     </div>
   );
 }
-
+                    
 // ─── HOME ─────────────────────────────────────────────────────────────────────
 function HomeScreen({ me, txs, setView, logout }) {
   const s = monthSummary(txs, CUR_MONTH, CUR_YEAR);
