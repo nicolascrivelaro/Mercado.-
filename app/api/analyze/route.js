@@ -38,16 +38,12 @@ Categorias:
     if (data.error) throw new Error(data.error.message);
 
     const text = (data.content || []).map(c => c.text || '').join('');
-    const clean = text.replace(/```[\w]*/g, '').replace(/```/g, '').trim();
-
-    let result;
-    try { result = JSON.parse(clean); }
-    catch {
-      const m = clean.match(/\{[\s\S]*\}/);
-      if (m) result = JSON.parse(m[0]);
-      else throw new Error('IA respondeu: ' + clean.slice(0, 300));
+    const keys = ['MERCEARIA','MISTURA','HORTIFRUTI','HIGIENE','LIMPEZA','nao_categorizado'];
+    const result = {};
+    for (const k of keys) {
+      const m = text.match(new RegExp('"' + k + '"\\s*:\\s*([0-9]+(?:\\.[0-9]+)?)'));
+      result[k] = m ? parseFloat(m[1]) : 0;
     }
-
     return NextResponse.json(result);
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
