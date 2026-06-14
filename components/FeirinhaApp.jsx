@@ -337,7 +337,7 @@ function ScanScreen({ setView, addEntries }) {
       setEdited({ ...r });
       setStep('review');
     } catch (e) {
-      setErr('Não consegui ler o cupom. Tente uma foto mais nítida.');
+      setErr('Erro: ' + e.message);
       setStep('upload');
     }
   };
