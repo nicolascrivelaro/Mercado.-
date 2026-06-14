@@ -46,7 +46,7 @@ Categorias:
     catch {
       const m = clean.match(/\{[\s\S]*\}/);
       if (m) result = JSON.parse(m[0]);
-      else throw new Error('Não foi possível interpretar o cupom');
+      else throw new Error('IA respondeu: ' + clean.slice(0, 300));
     }
 
     return NextResponse.json(result);
